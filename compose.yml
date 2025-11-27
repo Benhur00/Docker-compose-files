@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  web:
+    image: nginx
+    ports: 
+    - "8084:80"
+    volumes:
+    - /home/kali/ben/data2/data2.py:/data2.py
+    networks:
+    - mynetwork
+
+  web2:
+    image: nginx
+    ports:
+    - "8083:80"
+    volumes:
+    - /home/kali/ben/data2/data2.py:/data2.py
+    networks:
+    - mynetwork
+
+networks:
+  mynetwork:
+    driver: bridge
+ 
